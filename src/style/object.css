@@ -18,6 +18,44 @@ h6 {
 #settings i {
   transform: scale(2);
 }
+#threeContainer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1000;
+  background-color: rgb(125, 199, 252);
+
+  display: flex; /* NEW */
+  justify-content: center; /* NEW – horizontal center */
+  align-items: center; /* NEW – vertical center */
+}
+
+#loaderContainer {
+  position: fixed;
+  inset: 0;
+  background: rgb(125, 199, 252);
+  z-index: 10000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader-wrapper {
+  width: 150px;
+  height: 150px;
+}
+
+#progress {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  stroke-dasharray: 251.2; /* 2 * PI * r (r=40) */
+  stroke-dashoffset: 251.2;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
 #control-drawer {
   position: fixed;
   width: 300px;

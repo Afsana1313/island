@@ -9,6 +9,24 @@ import { cloud } from "./cloud";
 import { Tree } from "./tree";
 import { allSmallTree } from "./smallTree";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+const loadingManager = new THREE.LoadingManager();
+
+// When everything finishes loading
+loadingManager.onLoad = () => {
+  document.getElementById("loader").style.display = "none";
+  console.log("All models fully loaded");
+};
+
+// Optional: progress logging
+loadingManager.onProgress = (url, loaded, total) => {
+  console.log(`Loaded ${loaded} of ${total} files.`);
+};
+
+// Create loaders with the manager
+const gltfLoader = new GLTFLoader(loadingManager);
+const dracoLoader = new DRACOLoader(loadingManager);
+dracoLoader.setDecoderPath("../../node_modules/three/examples/jsm/libs/draco/");
+gltfLoader.setDRACOLoader(dracoLoader);
 
 const rollerSpeed = 0.004;
 const ringInnerRadius = 200;
@@ -155,11 +173,11 @@ let runCyclistMixer, runRoboMixer, runClapperMixer;
 let animationActionCyclist, animationActionRobo, animationActionClipper;
 // Part - 2
 // Note that since Three release 148, you will find the Draco libraries in the `.\node_modules\three\examples\jsm\libs\draco\` folder.
-const dracoLoader = new DRACOLoader();
-dracoLoader.setDecoderPath("../../node_modules/three/examples/jsm/libs/draco/");
+//const dracoLoader = new DRACOLoader();
+//dracoLoader.setDecoderPath("../../node_modules/three/examples/jsm/libs/draco/");
 
 // island loader
-const islandloader = new GLTFLoader();
+const islandloader = new GLTFLoader(loadingManager);
 islandloader.setDRACOLoader(dracoLoader);
 islandloader.load(
   "../island.glb",
@@ -221,7 +239,7 @@ window.addEventListener("keyup", (e) => {
       animationActionCyclist.stop();
   }
 });
-const loader = new GLTFLoader();
+const loader = new GLTFLoader(loadingManager);
 loader.setDRACOLoader(dracoLoader);
 loader.load(
   "../cyclist.glb",
@@ -261,7 +279,7 @@ loader.load(
   }
 );
 
-const clapperloader = new GLTFLoader();
+const clapperloader = new GLTFLoader(loadingManager);
 clapperloader.setDRACOLoader(dracoLoader);
 clapperloader.load(
   "../clapper.glb",
@@ -302,7 +320,7 @@ clapperloader.load(
 );
 
 // Load the scooter model
-const scooterLoader = new GLTFLoader();
+const scooterLoader = new GLTFLoader(loadingManager);
 scooterLoader.setDRACOLoader(dracoLoader);
 
 let scooterLady; // global reference
@@ -340,7 +358,7 @@ scooterLoader.load(
   (error) => console.log("Error loading scooter:", error)
 );
 
-const mugloader = new GLTFLoader();
+const mugloader = new GLTFLoader(loadingManager);
 mugloader.setDRACOLoader(dracoLoader);
 let mug;
 mugloader.load(
@@ -378,7 +396,7 @@ mugloader.load(
   }
 );
 
-const roboloader = new GLTFLoader();
+const roboloader = new GLTFLoader(loadingManager);
 roboloader.setDRACOLoader(dracoLoader);
 roboloader.load(
   "../robo.glb",
@@ -423,7 +441,7 @@ const shirtColor = new THREE.Color();
 const shirtPalette = [0xfa6d6d, 0xffffff];
 const skinPalette = [0x8d5524, 0xc68642, 0xe0ac69, 0xf1c27d, 0xffdbac];
 
-const manloader = new GLTFLoader();
+const manloader = new GLTFLoader(loadingManager);
 manloader.setDRACOLoader(dracoLoader);
 manloader.load(
   "../man.glb",
@@ -474,7 +492,7 @@ manloader.load(
   }
 );
 
-const manloader4 = new GLTFLoader();
+const manloader4 = new GLTFLoader(loadingManager);
 manloader4.setDRACOLoader(dracoLoader);
 manloader4.load(
   "../man.glb",
@@ -518,7 +536,7 @@ manloader4.load(
   }
 );
 
-const manloader1 = new GLTFLoader();
+const manloader1 = new GLTFLoader(loadingManager);
 manloader1.setDRACOLoader(dracoLoader);
 manloader1.load(
   "../man.glb",
@@ -569,7 +587,7 @@ manloader1.load(
   }
 );
 
-const manloader2 = new GLTFLoader();
+const manloader2 = new GLTFLoader(loadingManager);
 manloader2.setDRACOLoader(dracoLoader);
 manloader2.load(
   "../man.glb",
@@ -619,7 +637,7 @@ manloader2.load(
     console.log("errrrrrrr", error);
   }
 );
-const manloader3 = new GLTFLoader();
+const manloader3 = new GLTFLoader(loadingManager);
 manloader3.setDRACOLoader(dracoLoader);
 manloader3.load(
   "../man.glb",
